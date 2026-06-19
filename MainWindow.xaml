@@ -1,0 +1,975 @@
+﻿<Window x:Class="bookstore.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:bookstore"
+        xmlns:conv="clr-namespace:bookstore.Converters"
+        mc:Ignorable="d"
+        Title="Каса — Книжковий магазин (опт)"
+        Height="768"
+        Width="1280"
+        MinHeight="700"
+        MinWidth="1100"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="#E0E0E0"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        Loaded="Window_Loaded">
+
+
+
+    <Window.Resources>
+
+        <conv:CurrencyConverter x:Key="CurrencyConverter"/>
+
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+
+
+        <Style x:Key="HeaderButtonStyle" TargetType="Button">
+
+            <Setter Property="Height" Value="36"/>
+
+            <Setter Property="MinWidth" Value="130"/>
+
+            <Setter Property="Margin" Value="6,0,0,0"/>
+
+            <Setter Property="Padding" Value="14,0"/>
+
+            <Setter Property="FontSize" Value="13"/>
+
+            <Setter Property="FontWeight" Value="SemiBold"/>
+
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="BorderThickness" Value="0"/>
+
+            <Setter Property="Foreground" Value="White"/>
+
+        </Style>
+
+
+
+        <Style x:Key="QtyButtonStyle" TargetType="Button">
+
+            <Setter Property="Width" Value="28"/>
+
+            <Setter Property="Height" Value="28"/>
+
+            <Setter Property="Margin" Value="2,0"/>
+
+            <Setter Property="FontSize" Value="16"/>
+
+            <Setter Property="FontWeight" Value="Bold"/>
+
+            <Setter Property="Background" Value="#616161"/>
+
+            <Setter Property="Foreground" Value="White"/>
+
+            <Setter Property="BorderThickness" Value="0"/>
+
+            <Setter Property="Cursor" Value="Hand"/>
+
+        </Style>
+
+
+
+        <Style x:Key="DeleteRowButtonStyle" TargetType="Button">
+
+            <Setter Property="Width" Value="32"/>
+
+            <Setter Property="Height" Value="32"/>
+
+            <Setter Property="Background" Value="Transparent"/>
+
+            <Setter Property="BorderThickness" Value="0"/>
+
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="ToolTip" Value="Видалити позицію"/>
+
+        </Style>
+
+    </Window.Resources>
+
+
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+
+            <RowDefinition Height="Auto"/>
+
+            <RowDefinition Height="Auto"/>
+
+            <RowDefinition Height="*"/>
+
+        </Grid.RowDefinitions>
+
+
+
+        <Border Grid.Row="0" Background="#424242" Padding="16,12">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+
+                    <ColumnDefinition Width="*"/>
+
+                    <ColumnDefinition Width="Auto"/>
+
+                </Grid.ColumnDefinitions>
+
+
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+
+                    <Border Background="#525252" CornerRadius="4" Padding="10,6" Margin="0,0,20,0">
+
+                        <StackPanel Orientation="Horizontal">
+
+                            <TextBlock Text="&#xE77B;"
+
+                                       FontFamily="Segoe MDL2 Assets"
+
+                                       FontSize="18"
+
+                                       Foreground="#BDBDBD"
+
+                                       VerticalAlignment="Center"
+
+                                       Margin="0,0,8,0"/>
+
+                            <TextBlock Text="Продавець:"
+
+                                       Foreground="#B0BEC5"
+
+                                       FontSize="13"
+
+                                       VerticalAlignment="Center"
+
+                                       Margin="0,0,6,0"/>
+
+                            <TextBlock Text="{Binding CashierName}"
+
+                                       Foreground="White"
+
+                                       FontSize="16"
+
+                                       FontWeight="SemiBold"
+
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+
+
+                    <Border Background="#525252" CornerRadius="4" Padding="10,6" Margin="0,0,20,0">
+
+                        <StackPanel Orientation="Horizontal">
+
+                            <TextBlock Text="&#xE787;"
+
+                                       FontFamily="Segoe MDL2 Assets"
+
+                                       FontSize="18"
+
+                                       Foreground="#BDBDBD"
+
+                                       VerticalAlignment="Center"
+
+                                       Margin="0,0,8,0"/>
+
+                            <TextBlock Text="{Binding CurrentDateTime}"
+
+                                       Foreground="White"
+
+                                       FontSize="16"
+
+                                       FontWeight="SemiBold"
+
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+
+
+                    <Border Background="#616161" CornerRadius="4" Padding="10,6">
+
+                        <StackPanel Orientation="Horizontal">
+
+                            <Ellipse Width="10" Height="10" Fill="#E0E0E0" Margin="0,0,8,0" VerticalAlignment="Center"/>
+
+                            <TextBlock Text="{Binding ShiftStatus}"
+
+                                       Foreground="White"
+
+                                       FontSize="14"
+
+                                       FontWeight="SemiBold"
+
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+
+
+                    <Border Margin="16,0,0,0"
+
+                            Padding="10,6"
+
+                            CornerRadius="4"
+
+                            Background="#B71C1C"
+
+                            Visibility="{Binding IsRefundMode, Converter={StaticResource BoolToVis}}">
+
+                        <TextBlock Text="РЕЖИМ ПОВЕРНЕННЯ"
+
+                                   Foreground="White"
+
+                                   FontSize="13"
+
+                                   FontWeight="Bold"/>
+
+                    </Border>
+
+                </StackPanel>
+
+
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+
+                    <Button Content="Заблокувати"
+
+                            Style="{StaticResource HeaderButtonStyle}"
+
+                            Background="#616161"
+
+                            Click="LockScreen_Click"/>
+
+                    <Button x:Name="ShiftToggleButton"
+
+                            Content="{Binding ShiftToggleLabel}"
+
+                            Style="{StaticResource HeaderButtonStyle}"
+
+                            Background="#C62828"
+
+                            Click="ShiftToggle_Click"/>
+
+                </StackPanel>
+
+            </Grid>
+
+        </Border>
+
+
+
+        <Border Grid.Row="1" Background="White" BorderBrush="#CFD8DC" BorderThickness="0,0,0,2" Padding="16,12">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+
+                    <ColumnDefinition Width="*"/>
+
+                    <ColumnDefinition Width="Auto"/>
+
+                    <ColumnDefinition Width="Auto"/>
+
+                    <ColumnDefinition Width="Auto"/>
+
+                </Grid.ColumnDefinitions>
+
+
+
+                <Grid Grid.Column="0">
+
+                    <TextBox x:Name="BarcodeSearchBox"
+
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+
+                             Height="48"
+
+                             FontSize="18"
+
+                             Padding="14,8"
+
+                             VerticalContentAlignment="Center"
+
+                             BorderBrush="#546E7A"
+
+                             BorderThickness="2"
+
+                             Background="#FAFAFA"
+
+                             IsEnabled="{Binding CanOperatePos}"
+
+                             KeyDown="BarcodeSearchBox_KeyDown"/>
+
+                    <TextBlock Text="Штрих-код / Артикул / Назва"
+
+                               Foreground="#90A4AE"
+
+                               FontSize="18"
+
+                               Margin="16,0,0,0"
+
+                               VerticalAlignment="Center"
+
+                               IsHitTestVisible="False">
+
+                        <TextBlock.Style>
+
+                            <Style TargetType="TextBlock">
+
+                                <Setter Property="Visibility" Value="Collapsed"/>
+
+                                <Style.Triggers>
+
+                                    <DataTrigger Binding="{Binding Text, ElementName=BarcodeSearchBox}" Value="">
+
+                                        <Setter Property="Visibility" Value="Visible"/>
+
+                                    </DataTrigger>
+
+                                </Style.Triggers>
+
+                            </Style>
+
+                        </TextBlock.Style>
+
+                    </TextBlock>
+
+                </Grid>
+
+
+
+                <Button Grid.Column="1"
+
+                        Content="Додати"
+
+                        Height="48"
+
+                        MinWidth="120"
+
+                        Margin="10,0,0,0"
+
+                        FontSize="15"
+
+                        FontWeight="SemiBold"
+
+                        Background="#616161"
+
+                        Foreground="White"
+
+                        BorderThickness="0"
+
+                        Cursor="Hand"
+
+                        IsEnabled="{Binding CanOperatePos}"
+
+                        Click="AddItem_Click"/>
+
+
+
+                <Button Grid.Column="2"
+
+                        Content="Каталог"
+
+                        Height="48"
+
+                        MinWidth="120"
+
+                        Margin="10,0,0,0"
+
+                        FontSize="15"
+
+                        FontWeight="SemiBold"
+
+                        Background="#757575"
+
+                        Foreground="White"
+
+                        BorderThickness="0"
+
+                        Cursor="Hand"
+
+                        IsEnabled="{Binding CanOperatePos}"
+
+                        Click="CatalogButton_Click"/>
+
+
+
+                <Button Grid.Column="3"
+
+                        Content="Повернення"
+
+                        Height="48"
+
+                        MinWidth="130"
+
+                        Margin="10,0,0,0"
+
+                        FontSize="15"
+
+                        FontWeight="SemiBold"
+
+                        Background="#8D6E63"
+
+                        Foreground="White"
+
+                        BorderThickness="0"
+
+                        Cursor="Hand"
+
+                        IsEnabled="{Binding CanOperatePos}"
+
+                        Click="Refund_Click"/>
+
+            </Grid>
+
+        </Border>
+
+
+
+        <Grid Grid.Row="2" Margin="12,12,12,12">
+
+            <Grid.ColumnDefinitions>
+
+                <ColumnDefinition Width="*"/>
+
+                <ColumnDefinition Width="300"/>
+
+            </Grid.ColumnDefinitions>
+
+
+
+            <Border Grid.Column="0"
+
+                    Background="White"
+
+                    BorderBrush="#CFD8DC"
+
+                    BorderThickness="1"
+
+                    CornerRadius="4"
+
+                    Margin="0,0,12,0">
+
+                <DataGrid x:Name="CartDataGrid"
+
+                          ItemsSource="{Binding CartItems}"
+
+                          AutoGenerateColumns="False"
+
+                          CanUserAddRows="False"
+
+                          CanUserDeleteRows="False"
+
+                          SelectionMode="Single"
+
+                          GridLinesVisibility="Horizontal"
+
+                          HeadersVisibility="Column"
+
+                          RowHeight="44"
+
+                          FontSize="14"
+
+                          BorderThickness="0"
+
+                          Background="White"
+
+                          AlternatingRowBackground="#F5F7FA"
+
+                          HorizontalGridLinesBrush="#ECEFF1"
+
+                          VerticalScrollBarVisibility="Auto"
+
+                          IsEnabled="{Binding CanOperatePos}"
+
+                          CellEditEnding="CartDataGrid_CellEditEnding">
+
+                    <DataGrid.ColumnHeaderStyle>
+
+                        <Style TargetType="DataGridColumnHeader">
+
+                            <Setter Property="Background" Value="#424242"/>
+
+                            <Setter Property="Foreground" Value="White"/>
+
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+
+                            <Setter Property="FontSize" Value="13"/>
+
+                            <Setter Property="Padding" Value="10,10"/>
+
+                            <Setter Property="BorderBrush" Value="#616161"/>
+
+                            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+
+                        </Style>
+
+                    </DataGrid.ColumnHeaderStyle>
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn Header="№" Binding="{Binding RowNumber}" Width="50" IsReadOnly="True">
+
+                            <DataGridTextColumn.ElementStyle>
+
+                                <Style TargetType="TextBlock">
+
+                                    <Setter Property="HorizontalAlignment" Value="Center"/>
+
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+
+                                    <Setter Property="Foreground" Value="#546E7A"/>
+
+                                </Style>
+
+                            </DataGridTextColumn.ElementStyle>
+
+                        </DataGridTextColumn>
+
+
+
+                        <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="250" IsReadOnly="True">
+
+                            <DataGridTextColumn.ElementStyle>
+
+                                <Style TargetType="TextBlock">
+
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+
+                                    <Setter Property="Padding" Value="8,0"/>
+
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+
+                                    <Setter Property="Foreground" Value="#546E7A"/>
+
+                                </Style>
+
+                            </DataGridTextColumn.ElementStyle>
+
+                        </DataGridTextColumn>
+
+
+
+                        <DataGridTextColumn Header="Назва книги" Binding="{Binding Title}" Width="250" IsReadOnly="True">
+
+                            <DataGridTextColumn.ElementStyle>
+
+                                <Style TargetType="TextBlock">
+
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+
+                                    <Setter Property="Padding" Value="8,0"/>
+
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+
+                                </Style>
+
+                            </DataGridTextColumn.ElementStyle>
+
+                        </DataGridTextColumn>
+
+
+
+                        <DataGridTextColumn Header="Ціна" Binding="{Binding UnitPrice, StringFormat=N2}" Width="100" IsReadOnly="True">
+
+                            <DataGridTextColumn.ElementStyle>
+
+                                <Style TargetType="TextBlock">
+
+                                    <Setter Property="HorizontalAlignment" Value="Right"/>
+
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+
+                                    <Setter Property="Padding" Value="0,0,10,0"/>
+
+                                </Style>
+
+                            </DataGridTextColumn.ElementStyle>
+
+                        </DataGridTextColumn>
+
+
+
+                        <DataGridTemplateColumn Header="К-сть" Width="150">
+
+                            <DataGridTemplateColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                                        <Button Content="−"
+
+                                                Style="{StaticResource QtyButtonStyle}"
+
+                                                Tag="{Binding}"
+
+                                                Click="DecreaseQuantity_Click"/>
+
+                                        <TextBlock Text="{Binding Quantity}"
+
+                                                   Width="36"
+
+                                                   TextAlignment="Center"
+
+                                                   VerticalAlignment="Center"
+
+                                                   FontSize="15"
+
+                                                   FontWeight="Bold"/>
+
+                                        <Button Content="+"
+
+                                                Style="{StaticResource QtyButtonStyle}"
+
+                                                Tag="{Binding}"
+
+                                                Click="IncreaseQuantity_Click"/>
+
+                                    </StackPanel>
+
+                                </DataTemplate>
+
+                            </DataGridTemplateColumn.CellTemplate>
+
+                            <DataGridTemplateColumn.CellEditingTemplate>
+
+                                <DataTemplate>
+
+                                    <TextBox Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}"
+
+                                             HorizontalContentAlignment="Center"
+
+                                             VerticalContentAlignment="Center"
+
+                                             FontSize="15"
+
+                                             FontWeight="Bold"
+
+                                             BorderBrush="#757575"
+
+                                             BorderThickness="2"
+
+                                             LostFocus="QuantityTextBox_LostFocus"/>
+
+                                </DataTemplate>
+
+                            </DataGridTemplateColumn.CellEditingTemplate>
+
+                        </DataGridTemplateColumn>
+
+
+
+                        <DataGridTextColumn Header="Сума"
+
+                                            Binding="{Binding Subtotal, Converter={StaticResource CurrencyConverter}}"
+
+                                            Width="120"
+
+                                            IsReadOnly="True">
+
+                            <DataGridTextColumn.ElementStyle>
+
+                                <Style TargetType="TextBlock">
+
+                                    <Setter Property="HorizontalAlignment" Value="Right"/>
+
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+
+                                    <Setter Property="Padding" Value="0,0,10,0"/>
+
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+
+                                    <Setter Property="Foreground" Value="#424242"/>
+
+                                </Style>
+
+                            </DataGridTextColumn.ElementStyle>
+
+                        </DataGridTextColumn>
+
+
+
+                        <DataGridTemplateColumn Header="" Width="50">
+
+                            <DataGridTemplateColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <Button Style="{StaticResource DeleteRowButtonStyle}"
+
+                                            Tag="{Binding}"
+
+                                            Click="DeleteRow_Click">
+
+                                        <TextBlock Text="&#xE74D;"
+
+                                                   FontFamily="Segoe MDL2 Assets"
+
+                                                   FontSize="16"
+
+                                                   Foreground="#C62828"/>
+
+                                    </Button>
+
+                                </DataTemplate>
+
+                            </DataGridTemplateColumn.CellTemplate>
+
+                        </DataGridTemplateColumn>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+            </Border>
+
+
+
+            <Border Grid.Column="1"
+
+                    Background="#424242"
+
+                    CornerRadius="6"
+
+                    Padding="20">
+
+                <StackPanel VerticalAlignment="Center">
+
+                    <TextBlock Text="ПІДСУМОК"
+
+                               Foreground="#BDBDBD"
+
+                               FontSize="13"
+
+                               FontWeight="SemiBold"
+
+                               HorizontalAlignment="Center"
+
+                               Margin="0,0,0,20"/>
+
+
+
+                    <Border Background="#525252" CornerRadius="4" Padding="16,12" Margin="0,0,0,16">
+
+                        <StackPanel>
+
+                            <TextBlock Text="Всього позицій"
+
+                                       Foreground="#B0BEC5"
+
+                                       FontSize="14"
+
+                                       HorizontalAlignment="Center"/>
+
+                            <TextBlock Text="{Binding TotalItems}"
+
+                                       Foreground="White"
+
+                                       FontSize="36"
+
+                                       FontWeight="Bold"
+
+                                       HorizontalAlignment="Center"
+
+                                       Margin="0,4,0,0"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+
+
+                    <Border Background="#616161" CornerRadius="6" Padding="16,20" Margin="0,0,0,16">
+
+                        <StackPanel>
+
+                            <TextBlock Text="ДО СПЛАТИ"
+
+                                       Foreground="#E0E0E0"
+
+                                       FontSize="14"
+
+                                       FontWeight="SemiBold"
+
+                                       HorizontalAlignment="Center"
+
+                                       Margin="0,0,0,8"/>
+
+                            <TextBlock Text="{Binding TotalPayable, Converter={StaticResource CurrencyConverter}}"
+
+                                       Foreground="White"
+
+                                       FontSize="42"
+
+                                       FontWeight="Bold"
+
+                                       HorizontalAlignment="Center"
+
+                                       TextWrapping="Wrap"
+
+                                       TextAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+
+
+                    <Button x:Name="PrimaryActionButton"
+
+                            Content="{Binding PrimaryActionLabel}"
+
+                            Height="56"
+
+                            FontSize="16"
+
+                            FontWeight="Bold"
+
+                            Background="#2E7D32"
+
+                            Foreground="White"
+
+                            BorderThickness="0"
+
+                            Cursor="Hand"
+
+                            IsEnabled="{Binding CanOperatePos}"
+
+                            Click="PrimaryAction_Click"
+
+                            Margin="0,0,0,10"/>
+
+
+
+                    <Button Content="Очистити кошик"
+
+                            Height="40"
+
+                            FontSize="13"
+
+                            Background="#757575"
+
+                            Foreground="White"
+
+                            BorderThickness="0"
+
+                            Cursor="Hand"
+
+                            IsEnabled="{Binding CanOperatePos}"
+
+                            Click="ClearCart_Click"/>
+
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
+
+
+
+        <Grid x:Name="LockOverlay"
+
+              Grid.RowSpan="3"
+
+              Background="#99000000"
+
+              Visibility="Collapsed">
+
+            <Border Background="White"
+
+                    CornerRadius="8"
+
+                    Padding="28"
+
+                    Width="380"
+
+                    VerticalAlignment="Center"
+
+                    HorizontalAlignment="Center"
+
+                    BorderBrush="#BDBDBD"
+
+                    BorderThickness="1">
+
+                <StackPanel>
+
+                    <TextBlock Text="Екран заблоковано"
+
+                               FontSize="22"
+
+                               FontWeight="SemiBold"
+
+                               Foreground="#424242"
+
+                               HorizontalAlignment="Center"
+
+                               Margin="0,0,0,16"/>
+
+                    <TextBlock Text="Введіть пароль для розблокування"
+
+                               Foreground="#666"
+
+                               HorizontalAlignment="Center"
+
+                               Margin="0,0,0,12"/>
+
+                    <PasswordBox x:Name="UnlockPasswordBox"
+
+                                   Height="40"
+
+                                   Padding="10,6"
+
+                                   KeyDown="UnlockPasswordBox_KeyDown"/>
+
+                    <TextBlock x:Name="UnlockErrorText"
+
+                               Foreground="#C62828"
+
+                               Margin="0,8,0,0"
+
+                               Visibility="Collapsed"/>
+
+                    <Button Content="Розблокувати"
+
+                            Height="40"
+
+                            Margin="0,16,0,0"
+
+                            Background="#424242"
+
+                            Foreground="White"
+
+                            BorderThickness="0"
+
+                            Click="Unlock_Click"/>
+
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
+
+    </Grid>
+
+</Window>
+

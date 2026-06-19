@@ -1,0 +1,188 @@
+<UserControl x:Class="bookstore.Views.Admin.PersonnelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <UserControl.Resources>
+        <Style x:Key="PersonnelCellTextStyle" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="12,0"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- CRUD Toolbar -->
+        <Border Grid.Row="0"
+                Background="White"
+                BorderBrush="#E0E0E0"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="16"
+                Margin="0,0,12,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- EVENT: AddPersonnel_Click — відкрити форму створення користувача -->
+                <Button Grid.Column="0"
+                        Content="Додати користувача"
+                        Height="38"
+                        MinWidth="180"
+                        Padding="14,0"
+                        FontSize="13"
+                        FontWeight="SemiBold"
+                        Background="#616161"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="AddPersonnel_Click"/>
+
+                <TextBox x:Name="SearchTextBox"
+                         Grid.Column="1"
+                         Height="38"
+                         Margin="12,0"
+                         Padding="12,8"
+                         FontSize="14"
+                         VerticalContentAlignment="Center"
+                         BorderBrush="#BDBDBD"
+                         Tag="Search"
+                         ToolTip="Пошук за ПІБ або логіном"
+                         TextChanged="SearchTextBox_TextChanged">
+                    <TextBox.Style>
+                        <Style TargetType="TextBox">
+                            <Style.Triggers>
+                                <Trigger Property="Text" Value="">
+                                    <Setter Property="Background">
+                                        <Setter.Value>
+                                            <VisualBrush Stretch="None" AlignmentX="Left">
+                                                <VisualBrush.Visual>
+                                                    <TextBlock Text="Пошук..."
+                                                               Foreground="#BDBDBD"
+                                                               Margin="12,0,0,0"
+                                                               VerticalAlignment="Center"/>
+                                                </VisualBrush.Visual>
+                                            </VisualBrush>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBox.Style>
+                </TextBox>
+
+                <ComboBox x:Name="RoleFilterComboBox"
+                          Grid.Column="2"
+                          Width="160"
+                          Height="38"
+                          ItemsSource="{Binding RoleFilters}"
+                          SelectedIndex="0"
+                          VerticalContentAlignment="Center"
+                          SelectionChanged="RoleFilterComboBox_SelectionChanged"/>
+            </Grid>
+        </Border>
+
+        <!-- CRUD DataGrid -->
+        <Border Grid.Row="1"
+                Background="White"
+                BorderBrush="#E0E0E0"
+                BorderThickness="1"
+                CornerRadius="6"
+                Margin="0,0,12,0">
+            <DataGrid ItemsSource="{Binding Personnel}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      BorderThickness="0"
+                      RowHeight="44"
+                      FontSize="13"
+                      AlternatingRowBackground="#FAFAFA"
+                      HorizontalGridLinesBrush="#F0F0F0">
+                <DataGrid.CellStyle>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                    </Style>
+                </DataGrid.CellStyle>
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#424242"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="Padding" Value="12,10"/>
+                        <Setter Property="BorderBrush" Value="#616161"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ПІБ" Binding="{Binding FullName}" Width="*"
+                                        ElementStyle="{StaticResource PersonnelCellTextStyle}"/>
+                    <DataGridTextColumn Header="Логін" Binding="{Binding Login}" Width="120"
+                                        ElementStyle="{StaticResource PersonnelCellTextStyle}"/>
+                    <DataGridTextColumn Header="Роль" Binding="{Binding RoleName}" Width="130"
+                                        ElementStyle="{StaticResource PersonnelCellTextStyle}"/>
+                    <DataGridTemplateColumn Header="Статус" Width="110">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="Активний"/>
+                                            <Setter Property="Foreground" Value="#616161"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsActive}" Value="False">
+                                                    <Setter Property="Text" Value="Неактивний"/>
+                                                    <Setter Property="Foreground" Value="#C62828"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Дії" Width="160">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center">
+                                    <!-- EVENT: EditPersonnel_Click -->
+                                    <Button Content="&#xE70F;"
+                                            FontFamily="Segoe MDL2 Assets"
+                                            Width="32" Height="32"
+                                            Margin="2"
+                                            Background="Transparent"
+                                            BorderBrush="#BDBDBD"
+                                            BorderThickness="1"
+                                            Cursor="Hand"
+                                            ToolTip="Редагувати"
+                                            Tag="{Binding}"
+                                            Click="EditPersonnel_Click"/>
+                                    <!-- EVENT: DeactivatePersonnel_Click -->
+                                    <Button Content="&#xE711;"
+                                            FontFamily="Segoe MDL2 Assets"
+                                            Width="32" Height="32"
+                                            Margin="2"
+                                            Background="Transparent"
+                                            BorderBrush="#C62828"
+                                            Foreground="#C62828"
+                                            BorderThickness="1"
+                                            Cursor="Hand"
+                                            ToolTip="Деактивувати"
+                                            Tag="{Binding}"
+                                            Click="DeactivatePersonnel_Click"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

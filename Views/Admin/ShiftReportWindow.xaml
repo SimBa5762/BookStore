@@ -1,0 +1,77 @@
+<Window x:Class="bookstore.Views.Admin.ShiftReportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Звіт зміни"
+        Height="370"
+        Width="460"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F3F3F3">
+    <Border Margin="16" Padding="16" Background="White" BorderBrush="#D7D7D7" BorderThickness="1" CornerRadius="6">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="{Binding ReportType}"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Foreground="#424242"
+                       Margin="0,0,0,12"/>
+
+            <TextBlock Grid.Row="1" Text="{Binding ShiftId, StringFormat=Зміна №{0}}" FontSize="14" Foreground="#555"/>
+            <TextBlock Grid.Row="2" Text="{Binding CashierName, StringFormat=Продавець: {0}}" FontSize="14" Foreground="#555" Margin="0,4,0,0"/>
+
+            <Border Grid.Row="3" Background="#F8F8F8" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="6" Margin="0,14,0,8" Padding="12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Total Cash" Foreground="#777"/>
+                        <TextBlock Text="{Binding TotalCash, StringFormat=N2}" FontSize="18" FontWeight="Bold" Foreground="#424242"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Total Card" Foreground="#777"/>
+                        <TextBlock Text="{Binding TotalCard, StringFormat=N2}" FontSize="18" FontWeight="Bold" Foreground="#424242"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <TextBlock Grid.Row="4" Text="{Binding ReceiptsCount, StringFormat=Number of Receipts: {0}}" FontSize="14" Foreground="#555"/>
+            <TextBlock Grid.Row="5" Text="{Binding RefundsCount, StringFormat=Refunds: {0}}" FontSize="14" Foreground="#555" Margin="0,4,0,0"/>
+
+            <!-- TODO: printing integration -->
+            <TextBlock Grid.Row="6" Text="Готово до друку / експорту PDF" Foreground="#999" VerticalAlignment="Bottom"/>
+
+            <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="CancelButton"
+                        Content="Скасувати"
+                        Width="110"
+                        Height="34"
+                        Margin="0,0,8,0"
+                        Visibility="Collapsed"
+                        Click="Cancel_Click"/>
+                <Button x:Name="ConfirmButton"
+                        Content="Підтвердити та вийти"
+                        Width="160"
+                        Height="34"
+                        Margin="0,0,8,0"
+                        Visibility="Collapsed"
+                        Background="#424242"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Click="Confirm_Click"/>
+                <Button x:Name="CloseButton" Content="Закрити" Width="110" Height="34" Click="Close_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

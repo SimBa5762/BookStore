@@ -1,0 +1,91 @@
+CREATE TABLE Roles (
+    RoleID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name TEXT NOT NULL UNIQUE
+);
+
+
+
+CREATE TABLE Users (
+    UserID INTEGER PRIMARY KEY AUTOINCREMENT,
+    RoleID INTEGER NOT NULL,
+    FullName TEXT NOT NULL,
+    Login TEXT NOT NULL UNIQUE,
+    PasswordHash TEXT NOT NULL,
+    IsActive INTEGER DEFAULT 1,
+    FOREIGN KEY (RoleID) REFERENCES Roles(RoleID)
+);
+
+CREATE TABLE Categories (
+    CategoryID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE Books (
+    BookID INTEGER PRIMARY KEY AUTOINCREMENT,
+    CategoryID INTEGER,
+    ISBN TEXT UNIQUE,
+    Title TEXT NOT NULL,
+    Author TEXT,
+    Publisher TEXT,
+    PublishYear INTEGER,
+    CostPrice REAL NOT NULL,
+    RetailPrice REAL NOT NULL,
+    WholesalePrice REAL NOT NULL,
+    StockQuantity INTEGER DEFAULT 0,
+    IsActive INTEGER DEFAULT 1,
+    FOREIGN KEY (CategoryID) REFERENCES Categories(CategoryID)
+);
+
+CREATE TABLE Shifts (
+    ShiftID INTEGER PRIMARY KEY AUTOINCREMENT,
+    UserID INTEGER NOT NULL,
+    OpenedAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+    ClosedAt DATETIME,
+    StartingCash REAL DEFAULT 0,
+    EndingCash REAL,
+    Status TEXT CHECK(Status IN ('Open', 'Closed')) DEFAULT 'Open',
+    FOREIGN KEY (UserID) REFERENCES Users(UserID)
+);
+
+CREATE TABLE Orders (
+    OrderID INTEGER PRIMARY KEY AUTOINCREMENT,
+    ShiftID INTEGER NOT NULL,
+    OrderDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+    TotalAmount REAL NOT NULL,
+    PaymentMethod TEXT CHECK(PaymentMethod IN ('Cash', 'Card')),
+    Status TEXT CHECK(Status IN ('Completed', 'Cancelled', 'Refunded', 'PartiallyRefunded')) DEFAULT 'Completed',
+    FOREIGN KEY (ShiftID) REFERENCES Shifts(ShiftID)
+);
+
+CREATE TABLE OrderItems (
+    OrderItemID INTEGER PRIMARY KEY AUTOINCREMENT,
+    OrderID INTEGER NOT NULL,
+    BookID INTEGER NOT NULL,
+    Quantity INTEGER NOT NULL,
+    PriceAtSale REAL NOT NULL,
+    CostAtSale REAL NOT NULL,
+    Subtotal REAL NOT NULL,
+    FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
+    FOREIGN KEY (BookID) REFERENCES Books(BookID)
+);
+
+CREATE TABLE InventoryLogs (
+    LogID INTEGER PRIMARY KEY AUTOINCREMENT,
+    BookID INTEGER NOT NULL,
+    UserID INTEGER NOT NULL,
+    TransactionType TEXT CHECK(TransactionType IN ('Sale', 'Receipt', 'WriteOff', 'Refund', 'InventoryCheck')),
+    QuantityChange INTEGER NOT NULL,
+    Date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    Reason TEXT,
+    FOREIGN KEY (BookID) REFERENCES Books(BookID),
+    FOREIGN KEY (UserID) REFERENCES Users(UserID)
+);
+
+CREATE TABLE AuditLogs (
+    AuditLogID INTEGER PRIMARY KEY AUTOINCREMENT,
+    UserID INTEGER NOT NULL,
+    Action TEXT NOT NULL,
+    CreatedAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (UserID) REFERENCES Users(UserID)
+);
+

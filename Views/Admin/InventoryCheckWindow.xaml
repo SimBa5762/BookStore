@@ -1,0 +1,77 @@
+<Window x:Class="bookstore.Views.Admin.InventoryCheckWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Інвентаризація"
+        Height="520"
+        Width="780"
+        WindowStartupLocation="CenterOwner"
+        Background="#F3F3F3">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Режим інвентаризації" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
+
+        <Border Grid.Row="1" Background="White" BorderBrush="#D7D7D7" BorderThickness="1" CornerRadius="6">
+            <DataGrid x:Name="InventoryCheckGrid"
+                      AutoGenerateColumns="False"
+                      RowHeight="42"
+                      FontSize="13"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      BorderThickness="0"
+                      AlternatingRowBackground="#FAFAFA"
+                      HorizontalGridLinesBrush="#F0F0F0">
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#424242"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Padding" Value="10,9"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Книга" Binding="{Binding Title}" Width="*"/>
+                    <DataGridTextColumn Header="Очікувана к-сть" Binding="{Binding ExpectedQuantity}" Width="130" IsReadOnly="True"/>
+                    <DataGridTemplateColumn Header="Фактична к-сть" Width="130">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding ActualQuantity, UpdateSourceTrigger=PropertyChanged}"
+                                         HorizontalContentAlignment="Center"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Різниця" Width="110">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Difference}" FontWeight="Bold" HorizontalAlignment="Center">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="#424242"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Difference}" Value="0">
+                                                    <Setter Property="Foreground" Value="#2E7D32"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Скасувати" Width="110" Height="34" Margin="0,0,8,0" Click="Close_Click"/>
+            <!-- TODO command: ApplyInventoryAdjustmentsCommand -->
+            <Button Content="Застосувати коригування" Width="190" Height="34"
+                    Background="#616161" Foreground="White" BorderThickness="0"
+                    Click="Apply_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

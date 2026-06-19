@@ -1,0 +1,32 @@
+<UserControl x:Class="bookstore.Views.Admin.ModulePlaceholderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <Border Background="White"
+            BorderBrush="#E0E0E0"
+            BorderThickness="1"
+            CornerRadius="6"
+            Margin="0,0,12,0"
+            Padding="40">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="&#xE8FD;"
+                       FontFamily="Segoe MDL2 Assets"
+                       FontSize="56"
+                       Foreground="#BDBDBD"
+                       HorizontalAlignment="Center"/>
+            <TextBlock x:Name="ModuleTitleText"
+                       FontSize="20"
+                       FontWeight="SemiBold"
+                       Foreground="#424242"
+                       HorizontalAlignment="Center"
+                       Margin="0,16,0,8"/>
+            <TextBlock Text="Модуль у розробці. Тут буде CRUD-інтерфейс відповідного розділу."
+                       FontSize="14"
+                       Foreground="#9E9E9E"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       MaxWidth="400"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Border>
+</UserControl>

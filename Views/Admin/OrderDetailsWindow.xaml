@@ -1,0 +1,54 @@
+<Window x:Class="bookstore.Views.Admin.OrderDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Деталі чека"
+        Height="450"
+        Width="760"
+        WindowStartupLocation="CenterOwner"
+        Background="#F3F3F3">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="{Binding OrderId, StringFormat=Order #{0}}"
+                   FontSize="20"
+                   FontWeight="SemiBold"
+                   Foreground="#424242"
+                   Margin="0,0,0,10"/>
+
+        <Border Grid.Row="1" Background="White" BorderBrush="#D7D7D7" BorderThickness="1" CornerRadius="6">
+            <DataGrid ItemsSource="{Binding Items}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      RowHeight="40"
+                      FontSize="13"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      BorderThickness="0"
+                      AlternatingRowBackground="#FAFAFA"
+                      HorizontalGridLinesBrush="#F0F0F0">
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#424242"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="Padding" Value="10,9"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Book Title" Binding="{Binding BookTitle}" Width="*"/>
+                    <DataGridTextColumn Header="Quantity" Binding="{Binding Quantity}" Width="100"/>
+                    <DataGridTextColumn Header="Price at Sale" Binding="{Binding PriceAtSale, StringFormat=N2}" Width="130"/>
+                    <DataGridTextColumn Header="Subtotal" Binding="{Binding Subtotal, StringFormat=N2}" Width="130"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Закрити" Width="110" Height="34" Click="Close_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
